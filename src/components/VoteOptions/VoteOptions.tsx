@@ -31,14 +31,15 @@ export function VoteOptions({ onVote, onReset, canReset }: VoteOptionsProps) {
       >
         Bad
       </button>
-      <button
-        type="button"
-        className={clsx(styles.button, styles.reset)}
-        hidden={canReset}
-        onClick={onReset}
-      >
-        Reset
-      </button>
+      {canReset === true && (
+        <button
+          type="button"
+          className={clsx(styles.button, styles.reset)}
+          onClick={onReset}
+        >
+          Reset
+        </button>
+      )}
     </div>
   );
 }
