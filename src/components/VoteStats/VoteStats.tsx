@@ -8,26 +8,26 @@ type VoteStatsProps = {
 };
 
 export function VoteStats({
-  votes,
-  totalVotes = 0,
-  positiveRate = 0,
+  votes: { good, neutral, bad },
+  totalVotes,
+  positiveRate,
 }: VoteStatsProps) {
   return (
     <div className={styles.container}>
       <p className={styles.stat}>
-        Good: <strong>0</strong>
+        Good: <strong>{good}</strong>
       </p>
       <p className={styles.stat}>
-        Neutral: <strong>0</strong>
+        Neutral: <strong>{neutral}</strong>
       </p>
       <p className={styles.stat}>
-        Bad: <strong>0</strong>
+        Bad: <strong>{bad}</strong>
       </p>
       <p className={styles.stat}>
-        Total: <strong>0</strong>
+        Total: <strong>{totalVotes}</strong>
       </p>
       <p className={styles.stat}>
-        Positive: <strong>0%</strong>
+        Positive: <strong>{positiveRate}%</strong>
       </p>
     </div>
   );
