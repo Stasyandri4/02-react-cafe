@@ -1,0 +1,47 @@
+import type { VoteType } from "@/types/votes";
+import styles from "./VoteOptions.module.css";
+import clsx from "clsx";
+export type VoteOptionsProps = {
+  onVote: (type: VoteType) => void;
+  onReset: () => void;
+  canReset: boolean;
+};
+
+export function VoteOptions({
+  onVote,
+  onReset,
+  canReset = true,
+}: VoteOptionsProps) {
+  return (
+    <div className={styles.container}>
+      <button
+        type="button"
+        className={clsx(styles.button, styles.good)}
+        onClick={() => onVote("good")}
+      >
+        Good
+      </button>
+      <button
+        type="button"
+        className={clsx(styles.button, styles.neutral)}
+        onClick={() => onVote("neutral")}
+      >
+        Neutral
+      </button>
+      <button
+        type="button"
+        className={clsx(styles.button, styles.bad)}
+        onClick={() => onVote("bad")}
+      >
+        Bad
+      </button>
+      <button
+        type="button"
+        className={clsx(styles.button, styles.reset)}
+        onClick={onReset}
+      >
+        Reset
+      </button>
+    </div>
+  );
+}
