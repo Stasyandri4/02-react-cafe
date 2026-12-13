@@ -38,7 +38,7 @@ export function App() {
           addVotes(name);
         }}
         onReset={resetVotes}
-        canReset={Boolean(totalVotes)}
+        canReset={Boolean(!totalVotes)}
       />
       {totalVotes > 0 ? (
         <VoteStats

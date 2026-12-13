@@ -34,7 +34,7 @@ export function VoteOptions({ onVote, onReset, canReset }: VoteOptionsProps) {
       <button
         type="button"
         className={clsx(styles.button, styles.reset)}
-        hidden={!canReset}
+        hidden={canReset}
         onClick={onReset}
       >
         Reset
